@@ -3,7 +3,10 @@ package xueluoanping.dtbetterend.family;
 import com.ferreusveritas.dynamictrees.items.Seed;
 import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenFlareBottom;
 import com.ferreusveritas.dynamictrees.trees.Species;
+import com.ferreusveritas.dynamictrees.util.SafeChunkBounds;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import xueluoanping.dtbetterend.DTBetterEnd;
@@ -73,6 +76,18 @@ public class TreeAmaranita extends BetterEndMushroomFamily {
 		@Override
 		public int maxBranchRadius() {
 			return 12;
+		}
+
+		// Giant mushrooms have no Dynamic Trees leaves (NULLPROPERTIES returns BlockAir as the dynamic
+		// leaves state), so skip the leaf growth/rot pass that would cast it to BlockDynamicLeaves.
+		@Override
+		public boolean handleRot(World world, java.util.List<BlockPos> ends, BlockPos rootPos, BlockPos treePos, int soilLife, SafeChunkBounds safeBounds) {
+			return false;
+		}
+
+		@Override
+		public boolean rot(World world, BlockPos pos, int soilLife, int radius, java.util.Random rand, boolean worldGen) {
+			return false;
 		}
 
 		@Override

@@ -109,6 +109,11 @@ public class TreeNeonCactus extends TreeFamily {
 		}
 
 		@Override
+		public boolean rot(World world, BlockPos pos, int soilLife, int radius, java.util.Random rand, boolean worldGen) {
+			return false;
+		}
+
+		@Override
 		public boolean canBoneMeal() {
 			return false;
 		}
