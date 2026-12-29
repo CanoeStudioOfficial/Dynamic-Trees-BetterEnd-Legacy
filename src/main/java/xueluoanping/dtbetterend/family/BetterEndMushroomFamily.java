@@ -11,6 +11,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import xueluoanping.dtbetterend.DTBetterEnd;
+import xueluoanping.dtbetterend.blocks.BetterEndBlockBranchThick;
 
 /**
  * Tree family for the Better End giant mushrooms. Dynamic Trees 0.13.6 has no dynamic cap system, so
@@ -29,7 +30,7 @@ public abstract class BetterEndMushroomFamily extends TreeFamily {
 
 	@Override
 	public BlockBranch createBranch() {
-		return new BlockBranchThick(Material.WOOD, DTBetterEnd.MODID + ":" + getName().getPath() + "_branch");
+		return new BetterEndBlockBranchThick(Material.WOOD, DTBetterEnd.MODID + ":" + getName().getPath() + "_branch");
 	}
 
 	@Override

@@ -8,6 +8,7 @@ import com.ferreusveritas.dynamictrees.blocks.BlockSurfaceRoot;
 import com.ferreusveritas.dynamictrees.trees.TreeFamily;
 import xueluoanping.dtbetterend.DTBetterEnd;
 import xueluoanping.dtbetterend.ModLeavesProperties;
+import xueluoanping.dtbetterend.blocks.BetterEndBlockBranchThick;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -32,7 +33,7 @@ public class BetterEndTreeFamily extends TreeFamily {
 	@Override
 	public BlockBranch createBranch() {
 		String name = DTBetterEnd.MODID + ":" + getName().getPath() + "_branch";
-		return isThick() ? new BlockBranchThick(Material.WOOD, name) : new BlockBranchBasic(Material.WOOD, name);
+		return isThick() ? new BetterEndBlockBranchThick(Material.WOOD, name) : new BlockBranchBasic(Material.WOOD, name);
 	}
 
 	@Override

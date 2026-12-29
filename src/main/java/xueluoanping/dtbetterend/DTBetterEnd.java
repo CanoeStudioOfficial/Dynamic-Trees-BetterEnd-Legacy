@@ -52,6 +52,8 @@ public class DTBetterEnd {
 		ModGrowthLogic.register();
 		ModLeavesProperties.create();
 		ModTrees.create();
+		com.ferreusveritas.dynamictrees.api.TreeRegistry.globalDropCreatorStorage
+			.addDropCreator(new xueluoanping.dtbetterend.drops.DropCreatorBetterEndLeaves(rl("betterend_leaves")));
 		com.canoestudio.retrofuturecore.compat.DynamicTrees.biomeData(rl("worldgen/default.json"));
 
 		proxy.preInit(event);
