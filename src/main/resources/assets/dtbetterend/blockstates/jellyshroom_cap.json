@@ -1,0 +1,16 @@
+{
+	"multipart": [
+		{ "when": { "north": "true" }, "apply": { "model": "dtbetterend:jellyshroom_cap_face" } },
+		{ "when": { "north": "false" }, "apply": { "model": "dtbetterend:jellyshroom_cap_inside_face" } },
+		{ "when": { "east": "true" }, "apply": { "model": "dtbetterend:jellyshroom_cap_face", "y": 90, "uvlock": true } },
+		{ "when": { "east": "false" }, "apply": { "model": "dtbetterend:jellyshroom_cap_inside_face", "y": 90, "uvlock": true } },
+		{ "when": { "south": "true" }, "apply": { "model": "dtbetterend:jellyshroom_cap_face", "y": 180, "uvlock": true } },
+		{ "when": { "south": "false" }, "apply": { "model": "dtbetterend:jellyshroom_cap_inside_face", "y": 180, "uvlock": true } },
+		{ "when": { "west": "true" }, "apply": { "model": "dtbetterend:jellyshroom_cap_face", "y": 270, "uvlock": true } },
+		{ "when": { "west": "false" }, "apply": { "model": "dtbetterend:jellyshroom_cap_inside_face", "y": 270, "uvlock": true } },
+		{ "when": { "up": "true" }, "apply": { "model": "dtbetterend:jellyshroom_cap_face", "x": 270, "uvlock": true } },
+		{ "when": { "up": "false" }, "apply": { "model": "dtbetterend:jellyshroom_cap_inside_face", "x": 270, "uvlock": true } },
+		{ "when": { "down": "true" }, "apply": { "model": "dtbetterend:jellyshroom_cap_face", "x": 90, "uvlock": true } },
+		{ "when": { "down": "false" }, "apply": { "model": "dtbetterend:jellyshroom_cap_inside_face", "x": 90, "uvlock": true } }
+	]
+}

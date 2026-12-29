@@ -1,0 +1,8 @@
+{
+	"parent": "dynamictrees:block/sapling",
+	"textures": {
+		"particle": "betterendforge:block/amaranita_cap",
+		"log": "betterendforge:block/amaranita_hyphae_side",
+		"leaves": "betterendforge:block/amaranita_cap"
+	}
+}

@@ -2,10 +2,12 @@ package xueluoanping.dtbetterend;
 
 import com.ferreusveritas.dynamictrees.api.client.ModelHelper;
 import com.ferreusveritas.dynamictrees.blocks.BlockBranch;
+import com.ferreusveritas.dynamictrees.blocks.BlockBranchCactus;
 import com.ferreusveritas.dynamictrees.blocks.BlockBranchThick;
 import com.ferreusveritas.dynamictrees.blocks.BlockDynamicLeaves;
 import com.ferreusveritas.dynamictrees.blocks.BlockSurfaceRoot;
 import com.ferreusveritas.dynamictrees.blocks.LeavesPaging;
+import com.ferreusveritas.dynamictrees.trees.Species;
 import com.ferreusveritas.dynamictrees.trees.TreeFamily;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMap;
@@ -30,6 +32,13 @@ public class ProxyClient extends ProxyCommon {
 	public void registerModels() {
 		for (TreeFamily family : ModTrees.families) {
 			BlockBranch branch = family.getDynamicBranch();
+			if (branch instanceof BlockBranchCactus) {
+				ModelLoader.setCustomStateMapper(branch, new StateMap.Builder()
+					.ignore(BlockBranchCactus.TRUNK, BlockBranchCactus.ORIGIN).build());
+				ModelHelper.regModel(branch);
+				continue;
+			}
+
 			ModelHelper.regModel(branch);
 
 			ModelResourceLocation branchModel = new ModelResourceLocation(branch.getRegistryName(), "normal");
@@ -42,8 +51,12 @@ public class ProxyClient extends ProxyCommon {
 			if (roots != null) {
 				ModelLoader.setCustomStateMapper(roots, new StateMap.Builder().ignore(roots.getIgnorableProperties()).build());
 			}
+		}
 
-			ModelHelper.regModel(family.getCommonSpecies().getSeed());
+		for (Species species : Species.REGISTRY) {
+			if (species != null && ModTrees.families.contains(species.getFamily())) {
+				ModelHelper.regModel(species.getSeed());
+			}
 		}
 	}
 

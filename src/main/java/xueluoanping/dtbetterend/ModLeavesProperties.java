@@ -19,28 +19,38 @@ public class ModLeavesProperties {
 	private static final Map<String, BetterEndLeavesProperties> MAP = new HashMap<>();
 
 	public static BetterEndLeavesProperties DRAGON_TREE;
+	public static BetterEndLeavesProperties DRAGON_HELIX_TREE;
 	public static BetterEndLeavesProperties LACUGROVE;
 	public static BetterEndLeavesProperties LUCERNIA;
 	public static BetterEndLeavesProperties PYTHADENDRON;
 	public static BetterEndLeavesProperties TENANEA;
+	public static BetterEndLeavesProperties HELIX_TREE;
+	public static BetterEndLeavesProperties UMBRELLA_TREE;
 
 	public static void create() {
 		ICellKit deciduous = TreeRegistry.findCellKit(new ResourceLocation("dynamictrees", "deciduous"));
 		ICellKit darkOak = TreeRegistry.findCellKit(new ResourceLocation("dynamictrees", "darkoak"));
+		ICellKit conifer = TreeRegistry.findCellKit(new ResourceLocation("dynamictrees", "conifer"));
 
 		// The smother values are the 1.20 ones; the hydration thresholds that go with them come from RetroFutureCore.
 		DRAGON_TREE = register("dragon_tree", new BetterEndLeavesProperties(deciduous, 0, 4, false));
+		DRAGON_HELIX_TREE = register("dragon_helix_tree", new BetterEndLeavesProperties(darkOak, 0, 4, true));
 		LACUGROVE = register("lacugrove", new BetterEndLeavesProperties(darkOak, 0, 10, false));
 		LUCERNIA = register("lucernia", new BetterEndLeavesProperties(darkOak, 0, 4, true));
 		PYTHADENDRON = register("pythadendron", new BetterEndLeavesProperties(deciduous, 0, 4, false));
 		TENANEA = register("tenanea", new BetterEndLeavesProperties(darkOak, 0, 4, true));
+		HELIX_TREE = register("helix_tree", new BetterEndLeavesProperties(conifer, 0, 4, false));
+		UMBRELLA_TREE = register("umbrella_tree", new BetterEndLeavesProperties(darkOak, 0, 4, false));
 
 		LeavesPaging.buildAllForMod(DTBetterEnd.MODID,
 			"dragon_tree", DRAGON_TREE,
+			"dragon_helix_tree", DRAGON_HELIX_TREE,
 			"lacugrove", LACUGROVE,
 			"lucernia", LUCERNIA,
 			"pythadendron", PYTHADENDRON,
-			"tenanea", TENANEA
+			"tenanea", TENANEA,
+			"helix_tree", HELIX_TREE,
+			"umbrella_tree", UMBRELLA_TREE
 		);
 	}
 
@@ -55,10 +65,13 @@ public class ModLeavesProperties {
 
 	public static void resolvePrimitives() {
 		DRAGON_TREE.setPrimitiveLeaves(state("betterendforge:dragon_tree_leaves"));
+		DRAGON_HELIX_TREE.setPrimitiveLeaves(state("betterendforge:lucernia_leaves"));
 		LACUGROVE.setPrimitiveLeaves(state("betterendforge:lacugrove_leaves"));
 		LUCERNIA.setPrimitiveLeaves(state("betterendforge:lucernia_leaves"));
 		PYTHADENDRON.setPrimitiveLeaves(state("betterendforge:pythadendron_leaves"));
 		TENANEA.setPrimitiveLeaves(state("betterendforge:tenanea_leaves"));
+		HELIX_TREE.setPrimitiveLeaves(state("betterendforge:helix_tree_leaves"));
+		UMBRELLA_TREE.setPrimitiveLeaves(state("betterendforge:umbrella_tree_membrane"));
 
 		// The outer leaves are placed by RetroFutureCore's hydration rule, so it needs to know their states per side.
 		registerOuter("betterendforge:lucernia_outer_leaves");

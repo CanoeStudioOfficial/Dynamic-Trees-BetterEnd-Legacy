@@ -48,6 +48,10 @@ public class BetterEndTreeFamily extends TreeFamily {
 				return 80;
 			case "pythadendron":
 				return 64;
+			case "helix_tree":
+				return 48;
+			case "umbrella_tree":
+				return 220;
 			case "lucernia":
 			case "tenanea":
 			default:

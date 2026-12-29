@@ -1,0 +1,5 @@
+{
+	"variants": {
+		"normal": { "model": "dtbetterend:umbrella_tree_root#dynamicroot" }
+	}
+}

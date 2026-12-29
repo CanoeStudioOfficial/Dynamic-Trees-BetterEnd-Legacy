@@ -1,8 +1,6 @@
 package xueluoanping.dtbetterend.family;
 
 import com.ferreusveritas.dynamictrees.items.Seed;
-import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenClearVolume;
-import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenMound;
 import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenRoots;
 import com.ferreusveritas.dynamictrees.trees.Species;
 import com.ferreusveritas.dynamictrees.trees.TreeFamily;
@@ -12,6 +10,9 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import xueluoanping.dtbetterend.DTBetterEnd;
 import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
+import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
+import xueluoanping.dtbetterend.featuregen.RemoveBrokenChorusGenFeature;
+import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
 
 public class TreePythadendron extends BetterEndTreeFamily {
 
@@ -39,9 +40,10 @@ public class TreePythadendron extends BetterEndTreeFamily {
 			clearAcceptableSoils();
 			addAcceptableSoils(ModSoils.CHORUS_NYLIUM);
 
-			addGenFeature(new FeatureGenRoots(8));
-			addGenFeature(new FeatureGenMound(5));
-			addGenFeature(new FeatureGenClearVolume(6));
+			addGenFeature(new BaseTrunkClearanceGenFeature());
+			addGenFeature(new FeatureGenRoots(13));
+			addGenFeature(new TreeSafeMoundGenFeature(5));
+			addGenFeature(new RemoveBrokenChorusGenFeature());
 
 			setSeedStack(new ItemStack(new Seed(DTBetterEnd.MODID + ":pythadendron_seed")));
 			setupStandardSeedDropping();
@@ -50,6 +52,11 @@ public class TreePythadendron extends BetterEndTreeFamily {
 		@Override
 		public boolean isThick() {
 			return true;
+		}
+
+		@Override
+		public int maxBranchRadius() {
+			return 24;
 		}
 
 		@Override

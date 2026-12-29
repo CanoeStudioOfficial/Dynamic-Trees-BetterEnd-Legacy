@@ -1,37 +1,11 @@
 [
 	{
-		"__comment": "Dragon Trees grow in the Shadow Forest",
-		"select": { "name": "betterendforge:shadow_forest" },
+		"__comment": "Tenanea grows in the Blossoming Spires",
+		"select": { "name": "betterendforge:blossoming_spires" },
 		"apply": {
-			"species": "dtbetterend:dragon_tree",
-			"chance": 0.92,
-			"forestness": 1.0
-		}
-	},
-	{
-		"__comment": "Lacugroves grow around the Megalake Grove",
-		"select": { "name": "betterendforge:megalake_grove" },
-		"apply": {
-			"species": "dtbetterend:lacugrove",
-			"chance": 0.92,
-			"forestness": 1.0
-		}
-	},
-	{
-		"__comment": "Lucernia grows in the Dry Shrubland",
-		"select": { "name": "betterendforge:dry_shrubland" },
-		"apply": {
-			"species": "dtbetterend:lucernia",
-			"chance": 0.92,
-			"forestness": 1.0
-		}
-	},
-	{
-		"__comment": "Lucernia also grows in the Lantern Woods",
-		"select": { "name": "betterendforge:lantern_woods" },
-		"apply": {
-			"species": "dtbetterend:lucernia",
-			"chance": 0.92,
+			"species": { "random": { "dtbetterend:tenanea": 1 } },
+			"density": [ 0.9 ],
+			"chance": 0.95,
 			"forestness": 1.0
 		}
 	},
@@ -39,17 +13,99 @@
 		"__comment": "Pythadendron grows in the Chorus Forest",
 		"select": { "name": "betterendforge:chorus_forest" },
 		"apply": {
-			"species": "dtbetterend:pythadendron",
+			"species": { "random": { "dtbetterend:pythadendron": 1 } },
+			"density": [ 0.5 ],
+			"chance": 0.78,
+			"forestness": 1.0
+		}
+	},
+	{
+		"__comment": "Lucernia grows in the Lantern Woods",
+		"select": { "name": "betterendforge:lantern_woods" },
+		"apply": {
+			"species": { "random": { "dtbetterend:lucernia": 1 } },
+			"density": [ 0.85 ],
+			"chance": 0.9,
+			"forestness": 1.0
+		}
+	},
+	{
+		"__comment": "Dragon Helix Trees grow in the Waterfall Ponds",
+		"select": { "name": "betterendforge:waterfall_ponds" },
+		"apply": {
+			"species": { "random": { "dtbetterend:dragon_helix_tree": 1 } },
+			"density": [ 0.45 ],
+			"chance": 0.82,
+			"forestness": 0.65
+		}
+	},
+	{
+		"__comment": "Lacugroves grow around the Megalake Grove",
+		"select": { "name": "betterendforge:megalake_grove" },
+		"apply": {
+			"species": { "random": { "dtbetterend:lacugrove": 4 } },
+			"density": [ 0.55 ],
+			"chance": 0.95,
+			"forestness": 1.0
+		}
+	},
+	{
+		"__comment": "Dragon Trees grow in the Shadow Forest",
+		"select": { "name": "betterendforge:shadow_forest" },
+		"apply": {
+			"species": { "random": { "dtbetterend:dragon_tree": 1 } },
+			"density": [ 0.89 ],
 			"chance": 0.92,
 			"forestness": 1.0
 		}
 	},
 	{
-		"__comment": "Tenanea grows in the Blossoming Spires",
-		"select": { "name": "betterendforge:blossoming_spires" },
+		"__comment": "Helix Trees grow in the Amber Land",
+		"select": { "name": "betterendforge:amber_land" },
 		"apply": {
-			"species": "dtbetterend:tenanea",
-			"chance": 0.92,
+			"species": { "random": { "dtbetterend:helix_tree": 1 } },
+			"density": [ 0.65 ],
+			"chance": 0.95,
+			"forestness": 1.0
+		}
+	},
+	{
+		"__comment": "Umbrella Trees and Jellyshrooms grow in the Umbrella Jungle",
+		"select": { "name": "betterendforge:umbrella_jungle" },
+		"apply": {
+			"species": { "random": { "dtbetterend:umbrella_tree": 1, "dtbetterend:jellyshroom": 2 } },
+			"density": [ 1.5 ],
+			"chance": 1.0,
+			"forestness": 1.0
+		}
+	},
+	{
+		"__comment": "Mossy Glowshrooms grow in the Foggy Mushroomland",
+		"select": { "name": "betterendforge:foggy_mushroomland" },
+		"apply": {
+			"species": "dtbetterend:mossy_glowshroom",
+			"density": [ 0.72 ],
+			"chance": 0.86,
+			"forestness": 1.0
+		}
+	},
+	{
+		"__comment": "Gigantic Amaranitas grow in the Dragon Graveyards",
+		"select": { "name": "betterendforge:dragon_graveyards" },
+		"apply": {
+			"species": "dtbetterend:amaranita",
+			"density": [ 0.42 ],
+			"chance": 0.68,
+			"forestness": 0.75
+		}
+	},
+	{
+		"__comment": "Neon Cacti grow in the Neon Oasis",
+		"select": { "name": "betterendforge:neon_oasis" },
+		"apply": {
+			"species": "dtbetterend:neon_cactus",
+			"density": [ 0.95 ],
+			"chance": 1.0,
 			"forestness": 1.0
 		}
 	}

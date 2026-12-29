@@ -1,0 +1,6 @@
+{
+	"parent": "dynamictrees:block/template_single_face",
+	"textures": {
+		"texture": "betterendforge:block/mossy_glowshroom_cap"
+	}
+}

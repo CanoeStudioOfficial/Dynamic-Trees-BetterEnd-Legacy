@@ -1,0 +1,7 @@
+{
+	"parent": "dynamictrees:item/branch",
+	"textures": {
+		"bark": "betterendforge:block/neon_cactus_block_side",
+		"rings": "betterendforge:block/neon_cactus_block_top"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"parent": "block/cube_bottom_top",
+	"textures": {
+		"top": "betterendforge:block/amaranita_cap",
+		"bottom": "betterendforge:block/amaranita_stem_middle",
+		"side": "betterendforge:block/amaranita_cap"
+	}
+}

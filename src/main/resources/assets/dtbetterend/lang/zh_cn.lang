@@ -28,3 +28,42 @@ tile.dtbetterend:pythadendron_root.name=藤龙树根
 tile.dtbetterend:tenanea_branch.name=花簇树
 tile.dtbetterend:tenanea_branchx.name=花簇树
 tile.dtbetterend:tenanea_root.name=花簇树根
+
+# New Species
+species.dtbetterend:dragon_helix_tree.name=龙螺旋树
+species.dtbetterend:helix_tree.name=螺旋树
+species.dtbetterend:umbrella_tree.name=伞树
+species.dtbetterend:neon_cactus.name=霓虹仙人掌
+species.dtbetterend:amaranita.name=阿玛拉尼塔菇
+species.dtbetterend:jellyshroom.name=果冻菇
+species.dtbetterend:mossy_glowshroom.name=苔藓荧光菇
+
+# New Seeds
+item.dtbetterend:dragon_helix_tree_seed.name=龙螺旋树荚
+item.dtbetterend:helix_tree_seed.name=螺旋树球果
+item.dtbetterend:umbrella_tree_seed.name=伞树繁殖体
+item.dtbetterend:neon_cactus_seed.name=霓虹仙人掌种子
+item.dtbetterend:amaranita_seed.name=阿玛拉尼塔菇盖
+item.dtbetterend:jellyshroom_seed.name=果冻菇盖
+item.dtbetterend:mossy_glowshroom_seed.name=苔藓荧光菇盖
+
+# New Branches and Blocks
+tile.dtbetterend:helix_tree_branch.name=螺旋树
+tile.dtbetterend:helix_tree_branchx.name=螺旋树
+tile.dtbetterend:helix_tree_root.name=螺旋树根
+tile.dtbetterend:umbrella_tree_branch.name=伞树
+tile.dtbetterend:umbrella_tree_branchx.name=伞树
+tile.dtbetterend:umbrella_tree_root.name=伞树根
+tile.dtbetterend:neon_cactus_branch.name=霓虹仙人掌
+tile.dtbetterend:amaranita_branch.name=阿玛拉尼塔菇
+tile.dtbetterend:amaranita_branchx.name=阿玛拉尼塔菇
+tile.dtbetterend:amaranita_cap.name=阿玛拉尼塔菇盖
+tile.dtbetterend:amaranita_cap_center.name=阿玛拉尼塔菇盖
+tile.dtbetterend:jellyshroom_branch.name=果冻菇
+tile.dtbetterend:jellyshroom_branchx.name=果冻菇
+tile.dtbetterend:jellyshroom_cap.name=果冻菇盖
+tile.dtbetterend:jellyshroom_cap_center.name=果冻菇盖
+tile.dtbetterend:mossy_glowshroom_branch.name=苔藓荧光菇
+tile.dtbetterend:mossy_glowshroom_branchx.name=苔藓荧光菇
+tile.dtbetterend:mossy_glowshroom_cap.name=苔藓荧光菇盖
+tile.dtbetterend:mossy_glowshroom_cap_center.name=苔藓荧光菇盖

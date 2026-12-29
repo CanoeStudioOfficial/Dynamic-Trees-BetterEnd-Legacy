@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"age=0": { "model": "dtbetterend:jellyshroom_cap_center_age0" },
+		"age=1": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=2": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=3": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=4": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=5": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=6": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=7": { "model": "dtbetterend:jellyshroom_cap_center" },
+		"age=8": { "model": "dtbetterend:jellyshroom_cap_center" }
+	}
+}

@@ -1,8 +1,6 @@
 package xueluoanping.dtbetterend.family;
 
 import com.ferreusveritas.dynamictrees.items.Seed;
-import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenClearVolume;
-import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenMound;
 import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenRoots;
 import com.ferreusveritas.dynamictrees.trees.Species;
 import com.ferreusveritas.dynamictrees.trees.TreeFamily;
@@ -12,6 +10,8 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import xueluoanping.dtbetterend.DTBetterEnd;
 import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
+import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
+import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
 
 public class TreeLacugrove extends BetterEndTreeFamily {
 
@@ -37,11 +37,11 @@ public class TreeLacugrove extends BetterEndTreeFamily {
 			envFactor(Type.END, 1.05f);
 
 			clearAcceptableSoils();
-			addAcceptableSoils(ModSoils.MOSS_OR_DUST);
+			addAcceptableSoils(ModSoils.END_MOSS);
 
-			addGenFeature(new FeatureGenRoots(5));
-			addGenFeature(new FeatureGenMound(5));
-			addGenFeature(new FeatureGenClearVolume(6));
+			addGenFeature(new BaseTrunkClearanceGenFeature());
+			addGenFeature(new FeatureGenRoots(13));
+			addGenFeature(new TreeSafeMoundGenFeature(5));
 
 			setSeedStack(new ItemStack(new Seed(DTBetterEnd.MODID + ":lacugrove_seed")));
 			setupStandardSeedDropping();
@@ -50,6 +50,11 @@ public class TreeLacugrove extends BetterEndTreeFamily {
 		@Override
 		public boolean isThick() {
 			return true;
+		}
+
+		@Override
+		public int maxBranchRadius() {
+			return 16;
 		}
 
 		@Override

@@ -1,0 +1,7 @@
+{
+	"parent": "dynamictrees:block/smartmodel/branch",
+	"textures": {
+		"bark": "betterendforge:block/umbrella_tree_log_side",
+		"rings": "dtbetterend:block/umbrella_tree_log_top_thick"
+	}
+}

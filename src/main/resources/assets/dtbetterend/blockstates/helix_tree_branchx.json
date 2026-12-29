@@ -1,0 +1,5 @@
+{
+	"variants": {
+		"normal": { "model": "dtbetterend:helix_tree_branch#dynamicthick" }
+	}
+}

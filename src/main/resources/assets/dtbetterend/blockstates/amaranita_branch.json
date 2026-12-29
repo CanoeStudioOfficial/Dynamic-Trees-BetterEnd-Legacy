@@ -1,0 +1,5 @@
+{
+	"variants": {
+		"normal": { "model": "dtbetterend:amaranita_branch#dynamicthick" }
+	}
+}

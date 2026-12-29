@@ -1,8 +1,6 @@
 package xueluoanping.dtbetterend.family;
 
 import com.ferreusveritas.dynamictrees.items.Seed;
-import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenClearVolume;
-import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenMound;
 import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenRoots;
 import com.ferreusveritas.dynamictrees.trees.Species;
 import com.ferreusveritas.dynamictrees.trees.TreeFamily;
@@ -12,7 +10,9 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import xueluoanping.dtbetterend.DTBetterEnd;
 import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
+import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
 import xueluoanping.dtbetterend.featuregen.FeatureGenFlowerVines;
+import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
 
 public class TreeLucernia extends BetterEndTreeFamily {
 
@@ -40,10 +40,10 @@ public class TreeLucernia extends BetterEndTreeFamily {
 			clearAcceptableSoils();
 			addAcceptableSoils(ModSoils.RUTISCUS);
 
-			addGenFeature(new FeatureGenRoots(5));
-			addGenFeature(new FeatureGenMound(5));
-			addGenFeature(new FeatureGenClearVolume(6));
-			addGenFeature(new FeatureGenFlowerVines("betterendforge:filalux"));
+			addGenFeature(new BaseTrunkClearanceGenFeature());
+			addGenFeature(new FeatureGenRoots(13));
+			addGenFeature(new TreeSafeMoundGenFeature(5));
+			addGenFeature(new FeatureGenFlowerVines("betterendforge:filalux", "betterendforge:filalux", 4, 6));
 
 			setSeedStack(new ItemStack(new Seed(DTBetterEnd.MODID + ":lucernia_seed")));
 			setupStandardSeedDropping();
@@ -55,8 +55,13 @@ public class TreeLucernia extends BetterEndTreeFamily {
 		}
 
 		@Override
+		public int maxBranchRadius() {
+			return 16;
+		}
+
+		@Override
 		public boolean isBiomePerfect(Biome biome) {
-			return isBiome(biome, "betterendforge:dry_shrubland", "betterendforge:lantern_woods");
+			return isBiome(biome, "betterendforge:lantern_woods");
 		}
 
 	}

@@ -1,0 +1,6 @@
+{
+	"parent": "item/generated",
+	"textures": {
+		"layer0": "dtbetterend:items/neon_cactus_seed"
+	}
+}

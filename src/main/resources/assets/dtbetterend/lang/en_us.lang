@@ -28,3 +28,42 @@ tile.dtbetterend:pythadendron_root.name=Pythadendron Roots
 tile.dtbetterend:tenanea_branch.name=Tenanea
 tile.dtbetterend:tenanea_branchx.name=Tenanea
 tile.dtbetterend:tenanea_root.name=Tenanea Roots
+
+# New Species
+species.dtbetterend:dragon_helix_tree.name=Dragon Helix Tree
+species.dtbetterend:helix_tree.name=Helix Tree
+species.dtbetterend:umbrella_tree.name=Umbrella Tree
+species.dtbetterend:neon_cactus.name=Neon Cactus
+species.dtbetterend:amaranita.name=Amaranita
+species.dtbetterend:jellyshroom.name=Jellyshroom
+species.dtbetterend:mossy_glowshroom.name=Mossy Glowshroom
+
+# New Seeds
+item.dtbetterend:dragon_helix_tree_seed.name=Dragon Helix Tree Pod
+item.dtbetterend:helix_tree_seed.name=Helix Tree Cone
+item.dtbetterend:umbrella_tree_seed.name=Umbrella Tree Propagule
+item.dtbetterend:neon_cactus_seed.name=Neon Cactus Seed
+item.dtbetterend:amaranita_seed.name=Amaranita Cap
+item.dtbetterend:jellyshroom_seed.name=Jellyshroom Cap
+item.dtbetterend:mossy_glowshroom_seed.name=Mossy Glowshroom Cap
+
+# New Branches and Blocks
+tile.dtbetterend:helix_tree_branch.name=Helix Tree
+tile.dtbetterend:helix_tree_branchx.name=Helix Tree
+tile.dtbetterend:helix_tree_root.name=Helix Tree Roots
+tile.dtbetterend:umbrella_tree_branch.name=Umbrella Tree
+tile.dtbetterend:umbrella_tree_branchx.name=Umbrella Tree
+tile.dtbetterend:umbrella_tree_root.name=Umbrella Tree Roots
+tile.dtbetterend:neon_cactus_branch.name=Neon Cactus
+tile.dtbetterend:amaranita_branch.name=Amaranita
+tile.dtbetterend:amaranita_branchx.name=Amaranita
+tile.dtbetterend:amaranita_cap.name=Amaranita Cap
+tile.dtbetterend:amaranita_cap_center.name=Amaranita Cap
+tile.dtbetterend:jellyshroom_branch.name=Jellyshroom
+tile.dtbetterend:jellyshroom_branchx.name=Jellyshroom
+tile.dtbetterend:jellyshroom_cap.name=Jellyshroom Cap
+tile.dtbetterend:jellyshroom_cap_center.name=Jellyshroom Cap
+tile.dtbetterend:mossy_glowshroom_branch.name=Mossy Glowshroom
+tile.dtbetterend:mossy_glowshroom_branchx.name=Mossy Glowshroom
+tile.dtbetterend:mossy_glowshroom_cap.name=Mossy Glowshroom Cap
+tile.dtbetterend:mossy_glowshroom_cap_center.name=Mossy Glowshroom Cap
