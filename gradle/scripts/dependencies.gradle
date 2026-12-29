@@ -40,6 +40,7 @@ dependencies {
     runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
 
     implementation rfg.deobf("curse.maven:dramatictrees-637540:8142559")
+    implementation rfg.deobf("curse.maven:patchouli-rofl-edition-905159:6178311")
 
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
