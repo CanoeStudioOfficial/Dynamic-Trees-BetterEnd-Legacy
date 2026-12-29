@@ -3,7 +3,6 @@ package xueluoanping.dtbetterend.mushroom;
 import com.ferreusveritas.dynamictrees.systems.mushroomlogic.MushroomShape;
 import com.ferreusveritas.dynamictrees.trees.SpeciesMushroom;
 import com.ferreusveritas.dynamictrees.util.SafeChunkBounds;
-import com.ferreusveritas.dynamictrees.worldgen.JoCode;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -49,11 +48,7 @@ public abstract class BetterEndMushroomSpecies extends SpeciesMushroom {
 		return false;
 	}
 
-	// 世界生成仍然沿用 1.12 的 jo code 树形，菌盖由 FeatureGenBetterEndDynamicCap 在生成后铺设，
-	// 而不是让每根枝干末端各撑起一个小菌盖
-	@Override
-	public JoCode getJoCode(String joCodeString) {
-		return new JoCode(joCodeString);
-	}
+	// 这里不覆盖 getJoCode：沿用 SpeciesMushroom 的 JoCodeMushroom，让 NodeMushroomInflator 像 1.21 版那样
+	// 在 jo code 的末端按高度与半径推出各个菌盖的年龄并逐个铺设，而不是只在树顶放一片菌盖。
 
 }

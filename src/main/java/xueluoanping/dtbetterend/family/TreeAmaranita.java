@@ -11,7 +11,6 @@ import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
 import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
 import xueluoanping.dtbetterend.featuregen.BetterEndDecorationsGenFeature;
-import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndDynamicCap;
 import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
 import xueluoanping.dtbetterend.mushroom.BetterEndMushroomShapes;
 import xueluoanping.dtbetterend.mushroom.BetterEndMushroomSpecies;
@@ -55,7 +54,6 @@ public class TreeAmaranita extends BetterEndMushroomFamily {
 
 			addGenFeature(new BaseTrunkClearanceGenFeature());
 			addGenFeature(new FeatureGenFlareBottom());
-			addGenFeature(new FeatureGenBetterEndDynamicCap());
 			addGenFeature(new BetterEndDecorationsGenFeature(false,
 				"dtbetterend:amaranita_cap", "dtbetterend:amaranita_cap_center",
 				"betterendforge:amaranita_hymenophore", "betterendforge:amaranita_lantern",

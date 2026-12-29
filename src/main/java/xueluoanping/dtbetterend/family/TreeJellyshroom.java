@@ -10,14 +10,13 @@ import xueluoanping.dtbetterend.DTBetterEnd;
 import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
 import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
-import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndDynamicCap;
 import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
 import xueluoanping.dtbetterend.mushroom.BetterEndMushroomShapes;
 import xueluoanping.dtbetterend.mushroom.BetterEndMushroomSpecies;
 
 public class TreeJellyshroom extends BetterEndMushroomFamily {
 
-	// 钟形：中心平缓、边缘下垂更多
+	// 宽而浅的伞面，边缘两圈轻微下垂
 	public static final MushroomShape CAP_SHAPE = BetterEndMushroomShapes.jellyshroomShape();
 
 	public TreeJellyshroom() {
@@ -54,7 +53,6 @@ public class TreeJellyshroom extends BetterEndMushroomFamily {
 
 			addGenFeature(new BaseTrunkClearanceGenFeature());
 			addGenFeature(new FeatureGenFlareBottom());
-			addGenFeature(new FeatureGenBetterEndDynamicCap());
 			addGenFeature(new TreeSafeMoundGenFeature(5));
 
 			setSeedStack(new ItemStack(new Seed(DTBetterEnd.MODID + ":jellyshroom_seed")));

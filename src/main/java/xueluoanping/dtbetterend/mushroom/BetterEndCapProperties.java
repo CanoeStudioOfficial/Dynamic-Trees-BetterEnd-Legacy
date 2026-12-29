@@ -1,5 +1,6 @@
 package xueluoanping.dtbetterend.mushroom;
 
+import com.ferreusveritas.dynamictrees.blocks.BlockDynamicCap;
 import com.ferreusveritas.dynamictrees.blocks.CapProperties;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -24,6 +25,11 @@ public class BetterEndCapProperties extends CapProperties {
 		super(DTBetterEnd.rl(name), Blocks.AIR.getDefaultState(), Items.AIR);
 		this.primitiveCapBlockName = primitiveCapBlockName;
 		this.mushroomBlockName = mushroomBlockName;
+	}
+
+	@Override
+	protected BlockDynamicCap createDynamicCapBlock(String name) {
+		return new StableDynamicCapBlock(this, name);
 	}
 
 	private void resolve() {

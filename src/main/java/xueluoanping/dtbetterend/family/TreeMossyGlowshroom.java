@@ -11,14 +11,13 @@ import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
 import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
 import xueluoanping.dtbetterend.featuregen.BetterEndDecorationsGenFeature;
-import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndDynamicCap;
 import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
 import xueluoanping.dtbetterend.mushroom.BetterEndMushroomShapes;
 import xueluoanping.dtbetterend.mushroom.BetterEndMushroomSpecies;
 
 public class TreeMossyGlowshroom extends BetterEndMushroomFamily {
 
-	// 圆顶形：越靠近边缘垂得越深
+	// 深喇叭形：越往外下沉越快
 	public static final MushroomShape CAP_SHAPE = BetterEndMushroomShapes.mossyGlowshroomShape();
 
 	public TreeMossyGlowshroom() {
@@ -55,7 +54,6 @@ public class TreeMossyGlowshroom extends BetterEndMushroomFamily {
 
 			addGenFeature(new BaseTrunkClearanceGenFeature());
 			addGenFeature(new FeatureGenFlareBottom());
-			addGenFeature(new FeatureGenBetterEndDynamicCap());
 			addGenFeature(new BetterEndDecorationsGenFeature(true,
 				"dtbetterend:mossy_glowshroom_cap", "dtbetterend:mossy_glowshroom_cap_center",
 				"betterendforge:mossy_glowshroom_hymenophore", "betterendforge:mossy_glowshroom_hymenophore",

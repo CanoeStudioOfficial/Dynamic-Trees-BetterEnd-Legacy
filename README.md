@@ -28,9 +28,9 @@
 | dragon_helix_tree（龙螺旋树） | dragon_tree 家族第二物种 | `DragonHelixTreeLogic`，完美群系 waterfall_ponds，复用 lucernia 树叶与外层叶 |
 | umbrella_tree（伞树） | 粗干树 | `UmbrellaTreeLogic` 主干生长，生成特性用 `umbrella_tree_membrane` 搭建伞状穹顶并悬挂 `umbrella_tree_cluster` |
 | neon_cactus（霓虹仙人掌） | 仙人掌 | `BlockBranchCactus` + `NeonCactusLogic`，土壤 moss_or_dust，完美群系 neon_oasis |
-| amaranita（阿玛拉尼塔菇） | 巨型蘑菇 | `MushroomStemLogic(18,2)`，平顶菌盖 + 菌褶/灯笼/绒毛装饰 |
-| jellyshroom（果冻菇） | 巨型蘑菇 | `MushroomStemLogic(12,3)`，阶梯钟形菌盖 |
-| mossy_glowshroom（苔藓荧光菇） | 巨型蘑菇 | `MushroomStemLogic(15,2)`，圆顶菌盖 + 菌褶/绒毛装饰 |
+| amaranita（阿玛拉尼塔菇） | 巨型蘑菇 | `MushroomStemLogic(18,2)`，剖面菌盖（幼年圆顶、成年宽平） + 菌褶/灯笼/绒毛装饰 |
+| jellyshroom（果冻菇） | 巨型蘑菇 | `MushroomStemLogic(12,3)`，剖面菌盖（宽浅伞面、边缘下垂） |
+| mossy_glowshroom（苔藓荧光菇） | 巨型蘑菇 | `MushroomStemLogic(15,2)`，剖面菌盖（深喇叭形） + 菌褶/绒毛装饰 |
 
 ## 生长逻辑
 
@@ -45,7 +45,7 @@
 - `FeatureGenFlowerVines`：顶生花藤（filalux / tenanea_flowers），数量 4、最长 6、带末端方块、非世界生成 0.75 概率
 - `RemoveBrokenChorusGenFeature`：清理被树破坏的紫颂连通块
 - `BetterEndDecorationsGenFeature`：蘑菇菌褶、灯笼、绒毛装饰（贴着动态菌盖下方生成）
-- `FeatureGenBetterEndDynamicCap`：世界生成时在树干顶端铺设动态菌盖中心与菌环
+- 蘑菇世界生成沿用 `SpeciesMushroom` 的 `JoCodeMushroom`：`NodeMushroomInflator` 在 jo code 各末端按高度推算菌盖年龄并逐片铺设
 - `UmbrellaTreeCanopyGenFeature` / `UmbrellaTreeClustersGenFeature`：伞树穹顶与果实簇
 
 ## 土壤
@@ -64,7 +64,7 @@
 
 ## 1.12.2 简化说明
 
-- 巨型蘑菇改用 Dynamic Trees 的动态菌盖系统（`CapProperties` + 具名形状 Kit：`dtbetterend:amaranita` / `jellyshroom` / `mossy_glowshroom`），菌盖会随生长信号扩张，砍断树干时整片菌盖一起塌落并参与掉落
-- 菌盖方块为 `dtbetterend:*_cap` / `*_cap_center`（贴图取 Better End 原生菌盖），精准采集与中键取到 `betterendforge` 的原生菌盖方块
+- 巨型蘑菇改用 Dynamic Trees 的动态菌盖系统（`CapProperties` + 剖面形状 Kit `dtbetterend:amaranita` / `jellyshroom` / `mossy_glowshroom`，参数与 26.1.2 一致），菌盖会随生长信号扩张，砍断树干时整片菌盖一起塌落并参与掉落
+- 菌盖方块为 `dtbetterend:*_cap` / `*_cap_center`（贴图取 Better End 原生菌盖），使用不自动塌落的 `StableDynamicCapBlock`；精准采集掉落 `betterendforge` 的原生菌盖方块，中键取到菌盖方块自身，徒手破坏按 1:1 概率掉落小蘑菇
 - 伞树同样使用真实的 `umbrella_tree_membrane` / `umbrella_tree_cluster` 方块，而不是特殊动态树叶状态
 - 为编译动态菌盖 API，`gradle/scripts/dependencies.gradle` 改用 `libs/dynamictrees-0.13.6-dev.jar`（CurseForge 上的 0.13.6 不含菌盖类）

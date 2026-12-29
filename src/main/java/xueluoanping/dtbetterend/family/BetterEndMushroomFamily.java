@@ -62,6 +62,18 @@ public abstract class BetterEndMushroomFamily extends TreeFamily {
 		return true;
 	}
 
+	// 与 1.21 版 HugeMushroomFamily 一致：末梢半径 2、次级半径 3。这个值决定生长/世界生成时
+	// 菌盖在哪个半径触发，以及 NodeMushroomInflator 的推算年龄。
+	@Override
+	public float getPrimaryThickness() {
+		return 2.0f;
+	}
+
+	@Override
+	public float getSecondaryThickness() {
+		return 3.0f;
+	}
+
 	@Override
 	public int getMaxSignalDepth() {
 		return maxSignalDepth();
