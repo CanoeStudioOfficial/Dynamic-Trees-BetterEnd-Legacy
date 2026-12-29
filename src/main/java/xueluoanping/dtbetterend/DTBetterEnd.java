@@ -51,6 +51,7 @@ public class DTBetterEnd {
 		ModSoils.createAdjectives();
 		ModGrowthLogic.register();
 		ModLeavesProperties.create();
+		xueluoanping.dtbetterend.mushroom.BetterEndMushroomShapes.init();
 		ModTrees.create();
 		com.ferreusveritas.dynamictrees.api.TreeRegistry.globalDropCreatorStorage
 			.addDropCreator(new xueluoanping.dtbetterend.drops.DropCreatorBetterEndLeaves(rl("betterend_leaves")));

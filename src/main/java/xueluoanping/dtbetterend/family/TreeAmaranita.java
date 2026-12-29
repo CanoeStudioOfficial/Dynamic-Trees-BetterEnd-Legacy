@@ -2,11 +2,8 @@ package xueluoanping.dtbetterend.family;
 
 import com.ferreusveritas.dynamictrees.items.Seed;
 import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenFlareBottom;
-import com.ferreusveritas.dynamictrees.trees.Species;
-import com.ferreusveritas.dynamictrees.util.SafeChunkBounds;
+import com.ferreusveritas.dynamictrees.systems.mushroomlogic.MushroomShape;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import xueluoanping.dtbetterend.DTBetterEnd;
@@ -14,14 +11,18 @@ import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
 import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
 import xueluoanping.dtbetterend.featuregen.BetterEndDecorationsGenFeature;
-import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndMushroom;
+import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndDynamicCap;
 import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
-import xueluoanping.dtbetterend.mushroom.AmaranitaProfile;
+import xueluoanping.dtbetterend.mushroom.BetterEndMushroomShapes;
+import xueluoanping.dtbetterend.mushroom.BetterEndMushroomSpecies;
 
 public class TreeAmaranita extends BetterEndMushroomFamily {
 
+	// 宽而平的菌盖，幼年时更接近圆顶
+	public static final MushroomShape CAP_SHAPE = BetterEndMushroomShapes.amaranitaShape();
+
 	public TreeAmaranita() {
-		super("amaranita", "betterendforge:amaranita_stem");
+		super("amaranita", "betterendforge:amaranita_stem", "betterendforge:amaranita_cap", "betterendforge:small_amaranita_mushroom");
 	}
 
 	@Override
@@ -31,18 +32,20 @@ public class TreeAmaranita extends BetterEndMushroomFamily {
 
 	@Override
 	public void createSpecies() {
+		if (!isCapPropertiesReady()) {
+			return;
+		}
 		setCommonSpecies(new SpeciesAmaranita(this));
 	}
 
-	public static class SpeciesAmaranita extends Species {
+	public static class SpeciesAmaranita extends BetterEndMushroomSpecies {
 
 		SpeciesAmaranita(BetterEndMushroomFamily family) {
-			super(DTBetterEnd.rl("amaranita"), family);
+			super(DTBetterEnd.rl("amaranita"), family, CAP_SHAPE);
 
 			setBasicGrowingParameters(0.0f, 9.0f, 1, 0, 0.9f);
 			setGrowthLogicKit(ModGrowthLogic.AMARANITA);
 			setSoilLongevity(6);
-			setRequiresTileEntity(false);
 
 			envFactor(Type.MUSHROOM, 1.15f);
 			envFactor(Type.END, 1.05f);
@@ -52,42 +55,19 @@ public class TreeAmaranita extends BetterEndMushroomFamily {
 
 			addGenFeature(new BaseTrunkClearanceGenFeature());
 			addGenFeature(new FeatureGenFlareBottom());
-			addGenFeature(new FeatureGenBetterEndMushroom("betterendforge:amaranita_cap", new AmaranitaProfile()));
+			addGenFeature(new FeatureGenBetterEndDynamicCap());
 			addGenFeature(new BetterEndDecorationsGenFeature(false,
-				"betterendforge:amaranita_cap", "betterendforge:amaranita_cap",
+				"dtbetterend:amaranita_cap", "dtbetterend:amaranita_cap_center",
 				"betterendforge:amaranita_hymenophore", "betterendforge:amaranita_lantern",
 				"betterendforge:amaranita_fur", 16, 28));
 			addGenFeature(new TreeSafeMoundGenFeature(5));
 
 			setSeedStack(new ItemStack(new Seed(DTBetterEnd.MODID + ":amaranita_seed")));
-			setupStandardSeedDropping();
-		}
-
-		@Override
-		public boolean isThick() {
-			return true;
-		}
-
-		@Override
-		public boolean isTransformable() {
-			return false;
 		}
 
 		@Override
 		public int maxBranchRadius() {
 			return 12;
-		}
-
-		// Giant mushrooms have no Dynamic Trees leaves (NULLPROPERTIES returns BlockAir as the dynamic
-		// leaves state), so skip the leaf growth/rot pass that would cast it to BlockDynamicLeaves.
-		@Override
-		public boolean handleRot(World world, java.util.List<BlockPos> ends, BlockPos rootPos, BlockPos treePos, int soilLife, SafeChunkBounds safeBounds) {
-			return false;
-		}
-
-		@Override
-		public boolean rot(World world, BlockPos pos, int soilLife, int radius, java.util.Random rand, boolean worldGen) {
-			return false;
 		}
 
 		@Override

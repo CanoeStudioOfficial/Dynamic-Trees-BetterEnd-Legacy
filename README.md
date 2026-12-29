@@ -44,8 +44,8 @@
 - `TreeSafeMoundGenFeature`：周围已有树结构时不堆土丘
 - `FeatureGenFlowerVines`：顶生花藤（filalux / tenanea_flowers），数量 4、最长 6、带末端方块、非世界生成 0.75 概率
 - `RemoveBrokenChorusGenFeature`：清理被树破坏的紫颂连通块
-- `BetterEndDecorationsGenFeature`：蘑菇菌褶、灯笼、绒毛装饰
-- `FeatureGenBetterEndMushroom`：按 26.1.2 菌盖轮廓算法放置菌盖
+- `BetterEndDecorationsGenFeature`：蘑菇菌褶、灯笼、绒毛装饰（贴着动态菌盖下方生成）
+- `FeatureGenBetterEndDynamicCap`：世界生成时在树干顶端铺设动态菌盖中心与菌环
 - `UmbrellaTreeCanopyGenFeature` / `UmbrellaTreeClustersGenFeature`：伞树穹顶与果实簇
 
 ## 土壤
@@ -64,6 +64,7 @@
 
 ## 1.12.2 简化说明
 
-- 整合包实际依赖的 Dynamic Trees 1.12.2 0.13.6 没有 1.20+ 的动态菌盖系统，因此巨型蘑菇采用“动态粗树干 + 菌盖生成特性 + BetterEnd 真实方块”实现
+- 巨型蘑菇改用 Dynamic Trees 的动态菌盖系统（`CapProperties` + 具名形状 Kit：`dtbetterend:amaranita` / `jellyshroom` / `mossy_glowshroom`），菌盖会随生长信号扩张，砍断树干时整片菌盖一起塌落并参与掉落
+- 菌盖方块为 `dtbetterend:*_cap` / `*_cap_center`（贴图取 Better End 原生菌盖），精准采集与中键取到 `betterendforge` 的原生菌盖方块
 - 伞树同样使用真实的 `umbrella_tree_membrane` / `umbrella_tree_cluster` 方块，而不是特殊动态树叶状态
-- 砍断蘑菇主干时菌盖不会自动消失（0.13.6 缺少菌盖联动机制）
+- 为编译动态菌盖 API，`gradle/scripts/dependencies.gradle` 改用 `libs/dynamictrees-0.13.6-dev.jar`（CurseForge 上的 0.13.6 不含菌盖类）

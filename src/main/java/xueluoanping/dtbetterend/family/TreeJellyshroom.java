@@ -2,25 +2,26 @@ package xueluoanping.dtbetterend.family;
 
 import com.ferreusveritas.dynamictrees.items.Seed;
 import com.ferreusveritas.dynamictrees.systems.featuregen.FeatureGenFlareBottom;
-import com.ferreusveritas.dynamictrees.trees.Species;
-import com.ferreusveritas.dynamictrees.util.SafeChunkBounds;
+import com.ferreusveritas.dynamictrees.systems.mushroomlogic.MushroomShape;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import xueluoanping.dtbetterend.DTBetterEnd;
 import xueluoanping.dtbetterend.ModGrowthLogic;
 import xueluoanping.dtbetterend.ModSoils;
 import xueluoanping.dtbetterend.featuregen.BaseTrunkClearanceGenFeature;
-import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndMushroom;
+import xueluoanping.dtbetterend.featuregen.FeatureGenBetterEndDynamicCap;
 import xueluoanping.dtbetterend.featuregen.TreeSafeMoundGenFeature;
-import xueluoanping.dtbetterend.mushroom.JellyshroomProfile;
+import xueluoanping.dtbetterend.mushroom.BetterEndMushroomShapes;
+import xueluoanping.dtbetterend.mushroom.BetterEndMushroomSpecies;
 
 public class TreeJellyshroom extends BetterEndMushroomFamily {
 
+	// 钟形：中心平缓、边缘下垂更多
+	public static final MushroomShape CAP_SHAPE = BetterEndMushroomShapes.jellyshroomShape();
+
 	public TreeJellyshroom() {
-		super("jellyshroom", "betterendforge:jellyshroom_log");
+		super("jellyshroom", "betterendforge:jellyshroom_log", "betterendforge:jellyshroom_cap_purple", "betterendforge:small_jellyshroom");
 	}
 
 	@Override
@@ -30,18 +31,20 @@ public class TreeJellyshroom extends BetterEndMushroomFamily {
 
 	@Override
 	public void createSpecies() {
+		if (!isCapPropertiesReady()) {
+			return;
+		}
 		setCommonSpecies(new SpeciesJellyshroom(this));
 	}
 
-	public static class SpeciesJellyshroom extends Species {
+	public static class SpeciesJellyshroom extends BetterEndMushroomSpecies {
 
 		SpeciesJellyshroom(BetterEndMushroomFamily family) {
-			super(DTBetterEnd.rl("jellyshroom"), family);
+			super(DTBetterEnd.rl("jellyshroom"), family, CAP_SHAPE);
 
 			setBasicGrowingParameters(0.0f, 7.0f, 1, 0, 1.0f);
 			setGrowthLogicKit(ModGrowthLogic.JELLYSHROOM);
 			setSoilLongevity(5);
-			setRequiresTileEntity(false);
 
 			envFactor(Type.MUSHROOM, 1.15f);
 			envFactor(Type.END, 1.05f);
@@ -51,38 +54,15 @@ public class TreeJellyshroom extends BetterEndMushroomFamily {
 
 			addGenFeature(new BaseTrunkClearanceGenFeature());
 			addGenFeature(new FeatureGenFlareBottom());
-			addGenFeature(new FeatureGenBetterEndMushroom("betterendforge:jellyshroom_cap_purple", new JellyshroomProfile()));
+			addGenFeature(new FeatureGenBetterEndDynamicCap());
 			addGenFeature(new TreeSafeMoundGenFeature(5));
 
 			setSeedStack(new ItemStack(new Seed(DTBetterEnd.MODID + ":jellyshroom_seed")));
-			setupStandardSeedDropping();
-		}
-
-		@Override
-		public boolean isThick() {
-			return true;
-		}
-
-		@Override
-		public boolean isTransformable() {
-			return false;
 		}
 
 		@Override
 		public int maxBranchRadius() {
 			return 12;
-		}
-
-		// Giant mushrooms have no Dynamic Trees leaves (NULLPROPERTIES returns BlockAir as the dynamic
-		// leaves state), so skip the leaf growth/rot pass that would cast it to BlockDynamicLeaves.
-		@Override
-		public boolean handleRot(World world, java.util.List<BlockPos> ends, BlockPos rootPos, BlockPos treePos, int soilLife, SafeChunkBounds safeBounds) {
-			return false;
-		}
-
-		@Override
-		public boolean rot(World world, BlockPos pos, int soilLife, int radius, java.util.Random rand, boolean worldGen) {
-			return false;
 		}
 
 		@Override
