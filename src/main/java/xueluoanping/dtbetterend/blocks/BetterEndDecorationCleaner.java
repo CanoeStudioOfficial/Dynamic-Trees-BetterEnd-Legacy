@@ -25,12 +25,8 @@ import java.util.Set;
 public class BetterEndDecorationCleaner {
 
 	private static final Map<String, String[]> DECORATIONS = new HashMap<>();
-	private static final Set<String> OUTER_LEAVES = new HashSet<>();
 
 	static {
-		OUTER_LEAVES.add("betterendforge:lucernia_outer_leaves");
-		OUTER_LEAVES.add("betterendforge:tenanea_outer_leaves");
-
 		DECORATIONS.put("amaranita", new String[] {
 			"betterendforge:amaranita_hymenophore", "betterendforge:amaranita_lantern", "betterendforge:amaranita_fur"
 		});
@@ -47,13 +43,6 @@ public class BetterEndDecorationCleaner {
 			return;
 		}
 		Random rand = world.rand;
-
-		Set<Block> outerLeaves = resolve(OUTER_LEAVES);
-		if (!outerLeaves.isEmpty()) {
-			for (BlockPos end : endPoints) {
-				cleanBox(world, cutPos, end.add(-5, -3, -5), end.add(5, 3, 5), outerLeaves, drops, rand, 0.25f);
-			}
-		}
 
 		String path = species.getRegistryName() == null ? "" : species.getRegistryName().getPath();
 		String[] decorationNames = DECORATIONS.get(path);

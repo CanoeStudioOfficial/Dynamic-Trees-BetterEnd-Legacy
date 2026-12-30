@@ -6,9 +6,11 @@ import com.ferreusveritas.dynamictrees.blocks.BlockBranchCactus;
 import com.ferreusveritas.dynamictrees.blocks.BlockBranchThick;
 import com.ferreusveritas.dynamictrees.blocks.BlockDynamicLeaves;
 import com.ferreusveritas.dynamictrees.blocks.BlockSurfaceRoot;
+import com.ferreusveritas.dynamictrees.blocks.CapProperties;
 import com.ferreusveritas.dynamictrees.blocks.LeavesPaging;
 import com.ferreusveritas.dynamictrees.trees.Species;
 import com.ferreusveritas.dynamictrees.trees.TreeFamily;
+import xueluoanping.dtbetterend.family.BetterEndMushroomFamily;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.client.renderer.block.statemap.StateMap;
 import net.minecraftforge.client.model.ModelLoader;
@@ -50,6 +52,14 @@ public class ProxyClient extends ProxyCommon {
 			BlockSurfaceRoot roots = family.getSurfaceRoots();
 			if (roots != null) {
 				ModelLoader.setCustomStateMapper(roots, new StateMap.Builder().ignore(roots.getIgnorableProperties()).build());
+			}
+
+			// 动态菌盖方块也有物品形态（创造模式中键取到的就是它），需要像动态树自带的红/棕蘑菇盖那样
+			// 注册物品模型，否则物品没有模型，拿在手里会显示为黑紫缺失材质。
+			if (family instanceof BetterEndMushroomFamily) {
+				CapProperties caps = ((BetterEndMushroomFamily) family).getCapProperties();
+				ModelHelper.regModel(caps.getDynamicCapBlock());
+				ModelHelper.regModel(caps.getDynamicCapCenterBlock());
 			}
 		}
 

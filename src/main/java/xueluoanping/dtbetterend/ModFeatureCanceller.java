@@ -11,6 +11,9 @@ import java.util.List;
 /**
  * Removes the Better End tree features from the biomes handled by Dynamic Trees so that only the
  * dynamic versions generate. This mirrors the 26.1.2 addon's feature_cancellers.json.
+ * The static bushes (BushWithOuterFeature / BushFeature) are cancelled as well: they are made of
+ * ordinary lucernia/pythadendron/dragon tree leaves on a single bark stem, so they look like small
+ * trees whose leaves never fall when the stem is broken.
  */
 public class ModFeatureCanceller {
 
@@ -19,9 +22,13 @@ public class ModFeatureCanceller {
 			ModConfiguredFeatures.DRAGON_TREE,
 			ModConfiguredFeatures.LACUGROVE,
 			ModConfiguredFeatures.LUCERNIA,
+			ModConfiguredFeatures.LUCERNIA_BUSH,
+			ModConfiguredFeatures.LUCERNIA_BUSH_RARE,
 			ModConfiguredFeatures.PYTHADENDRON,
+			ModConfiguredFeatures.PYTHADENDRON_BUSH,
 			ModConfiguredFeatures.TENANEA,
 			ModConfiguredFeatures.TENANEA_BUSH,
+			ModConfiguredFeatures.DRAGON_TREE_BUSH,
 			ModConfiguredFeatures.HELIX_TREE,
 			ModConfiguredFeatures.DRAGON_HELIX_TREE,
 			ModConfiguredFeatures.UMBRELLA_TREE,
