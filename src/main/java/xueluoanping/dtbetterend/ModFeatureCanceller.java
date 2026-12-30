@@ -1,12 +1,19 @@
 package xueluoanping.dtbetterend;
 
 import mod.beethoven92.betterendforge.common.init.ModConfiguredFeatures;
+import mod.beethoven92.betterendforge.common.init.ModFeatures;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.ConfiguredFeature;
 import mod.beethoven92.betterendforge.common.world.moderngen.decorator.EndDecorator;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.gen.feature.WorldGenerator;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Removes the Better End tree features from the biomes handled by Dynamic Trees so that only the
@@ -46,6 +53,29 @@ public class ModFeatureCanceller {
 					stage.removeAll(features);
 				}
 			}
+		}
+
+		// Better End's spire features call ModFeatures.TENANEA_BUSH directly during raw generation, bypassing the
+		// biome feature lists. Replace it with a no-op so no static tenanea bushes are placed (they look like small
+		// trees whose leaves never fall when the stem is broken).
+		neutralizeRawTenaneaBush();
+	}
+
+	private static void neutralizeRawTenaneaBush() {
+		try {
+			Field field = ModFeatures.class.getDeclaredField("TENANEA_BUSH");
+			field.setAccessible(true);
+			Field modifiers = Field.class.getDeclaredField("modifiers");
+			modifiers.setAccessible(true);
+			modifiers.setInt(field, field.getModifiers() & ~Modifier.FINAL);
+			field.set(null, new WorldGenerator() {
+				@Override
+				public boolean generate(World worldIn, Random rand, BlockPos position) {
+					return false;
+				}
+			});
+		} catch (Exception e) {
+			DTBetterEnd.LOGGER.warn("Could not neutralize Better End tenanea bush feature", e);
 		}
 	}
 
