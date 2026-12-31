@@ -2,6 +2,6 @@
 	"parent": "dynamictrees:block/smartmodel/branch",
 	"textures": {
 		"bark": "betterendforge:block/amaranita_hyphae_side",
-		"rings": "dtbetterend:block/amaranita_log_top_thick"
+		"rings": "betterendforge:block/amaranita_hyphae_top"
 	}
 }

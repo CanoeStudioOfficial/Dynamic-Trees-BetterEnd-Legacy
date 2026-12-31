@@ -2,6 +2,6 @@
 	"parent": "dynamictrees:block/smartmodel/branch",
 	"textures": {
 		"bark": "betterendforge:block/jellyshroom_log_side",
-		"rings": "dtbetterend:block/jellyshroom_log_top_thick"
+		"rings": "betterendforge:block/jellyshroom_log_top"
 	}
 }
